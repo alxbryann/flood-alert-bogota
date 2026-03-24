@@ -1,0 +1,400 @@
+<div class="page">
+  <!-- Ambient glow effects -->
+  <div class="ambient-glow ambient-glow--1"></div>
+  <div class="ambient-glow ambient-glow--2"></div>
+  <div class="ambient-glow ambient-glow--3"></div>
+
+  <!-- Header -->
+  <header class="header" [class.header--scrolled]="isScrolled">
+    <a class="logo" href="/">
+      <div class="logo-icon-wrap">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+        </svg>
+      </div>
+      <span class="logo-text">Flood<span class="logo-bold">Alert</span></span>
+    </a>
+    <button type="button" class="hamburger" [class.hamburger--active]="menuOpen" (click)="toggleMenu()" aria-label="Toggle menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+    <nav class="nav" [class.nav--open]="menuOpen">
+      <a href="#estado" class="nav-link" (click)="closeMenu()">Estado</a>
+      <a href="#features" class="nav-link" (click)="closeMenu()">Funciones</a>
+      <a href="#como-funciona" class="nav-link" (click)="closeMenu()">Proceso</a>
+      <a href="#contacto" class="btn btn-nav" (click)="closeMenu()">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- Hero -->
+    <section class="hero" id="estado">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-particles">
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+        <span class="particle"></span>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge" data-animate="hero">
+          <span class="badge-dot"></span>
+          <span>Sistema Activo — Bogotá D.C.</span>
+        </div>
+        <h1 class="hero-title" data-animate="hero">
+          Protegiendo a Bogotá<br>
+          <span class="hero-title-gradient">de inundaciones</span>
+        </h1>
+        <p class="hero-desc" data-animate="hero">Sistema avanzado con monitoreo satelital, sensores IoT y machine
+          learning para la seguridad y prevención de desastres en tiempo real.</p>
+        <div class="hero-actions" data-animate="hero">
+          <button type="button" class="btn btn-glow">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3v18h18" />
+              <path d="M7 16l4-8 4 4 4-6" />
+            </svg>
+            Ver Estado Actual
+          </button>
+          <button type="button" class="btn btn-ghost">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Explorar Mapas
+          </button>
+        </div>
+        <div class="hero-scroll-indicator" data-animate="hero">
+          <div class="scroll-mouse">
+            <div class="scroll-wheel"></div>
+          </div>
+          <span class="scroll-text">Scroll</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Alert Ticker -->
+    <div class="alert-ticker" data-animate="slide-up">
+      <div class="ticker-track">
+        <div class="ticker-content">
+          <span class="ticker-item">
+            <span class="ticker-dot ticker-dot--green"></span>
+            Rio Bogota — Nivel Normal — 2.1m
+          </span>
+          <span class="ticker-item">
+            <span class="ticker-dot ticker-dot--green"></span>
+            Rio Tunjuelo — Nivel Normal — 1.8m
+          </span>
+          <span class="ticker-item">
+            <span class="ticker-dot ticker-dot--yellow"></span>
+            Precipitacion Usaquen — 3.2 mm/h
+          </span>
+          <span class="ticker-item">
+            <span class="ticker-dot ticker-dot--green"></span>
+            Humedad Suelo Suba — 42%
+          </span>
+          <span class="ticker-item">
+            <span class="ticker-dot ticker-dot--green"></span>
+            Estacion Kennedy — Operativa
+          </span>
+          <span class="ticker-item">
+            <span class="ticker-dot ticker-dot--green"></span>
+            Rio Bogota — Nivel Normal — 2.1m
+          </span>
+          <span class="ticker-item">
+            <span class="ticker-dot ticker-dot--green"></span>
+            Rio Tunjuelo — Nivel Normal — 1.8m
+          </span>
+          <span class="ticker-item">
+            <span class="ticker-dot ticker-dot--yellow"></span>
+            Precipitacion Usaquen — 3.2 mm/h
+          </span>
+          <span class="ticker-item">
+            <span class="ticker-dot ticker-dot--green"></span>
+            Humedad Suelo Suba — 42%
+          </span>
+          <span class="ticker-item">
+            <span class="ticker-dot ticker-dot--green"></span>
+            Estacion Kennedy — Operativa
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monitoring status -->
+    <section class="glass-card monitoring-card" data-animate="slide-up">
+      <div class="monitoring-row">
+        <div class="monitoring-left">
+          <span class="status-pulse"></span>
+          <span class="monitoring-label">Monitoreo 24/7 en tiempo real</span>
+        </div>
+        <div class="monitoring-right">
+          <span class="capacity-value">100%</span>
+          <span class="capacity-label">Capacidad Operativa</span>
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+      <div class="monitoring-row monitoring-row--sub">
+        <div class="monitoring-left">
+          <span class="bullet-dot"></span>
+          <span class="monitoring-sublabel">Todos los sensores y estaciones funcionando correctamente</span>
+        </div>
+        <span class="monitoring-update">Última actualización: Hace 2 min</span>
+      </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="metrics" data-animate="metrics">
+      <div class="metric-card glass-card">
+        <div class="metric-icon metric-icon--blue">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+          </svg>
+        </div>
+        <span class="metric-label">Nivel del Río</span>
+        <span class="metric-value">Normal</span>
+        <span class="metric-badge metric-badge--success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17l5-5 5 5" />
+          </svg>
+          -5% vol
+        </span>
+      </div>
+      <div class="metric-card glass-card">
+        <div class="metric-icon metric-icon--cyan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+            <path d="M12 12v6M9 16l3 3 3-3" />
+          </svg>
+        </div>
+        <span class="metric-label">Precipitación</span>
+        <span class="metric-value">2.4 <small>mm/h</small></span>
+        <span class="metric-badge metric-badge--warning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 7l-5 5-5-5" />
+          </svg>
+          +2%
+        </span>
+      </div>
+      <div class="metric-card glass-card">
+        <div class="metric-icon metric-icon--green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <span class="metric-label">Zonas de Riesgo</span>
+        <span class="metric-value">Bajo</span>
+        <span class="metric-badge metric-badge--success">0 Alertas</span>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section" data-animate="stats">
+      <div class="stat-card">
+        <span class="stat-number" data-count="150">0</span>
+        <span class="stat-suffix">+</span>
+        <span class="stat-label">Sensores IoT Activos</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <span class="stat-number" data-count="24">0</span>
+        <span class="stat-suffix">/7</span>
+        <span class="stat-label">Monitoreo Continuo</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <span class="stat-number" data-count="6">0</span>
+        <span class="stat-suffix">hrs</span>
+        <span class="stat-label">Anticipacion de Alertas</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-card">
+        <span class="stat-number" data-count="20">0</span>
+        <span class="stat-suffix">+</span>
+        <span class="stat-label">Localidades Cubiertas</span>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section" id="features">
+      <div class="section-header" data-animate="slide-up">
+        <span class="section-tag">Funciones</span>
+        <h2 class="section-title">Tecnología de punta para tu <span class="text-gradient">seguridad</span></h2>
+        <p class="section-desc">Nuestro sistema utiliza múltiples fuentes de datos e inteligencia artificial para
+          proteger a la ciudad.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card glass-card feature-card--blue" data-animate="feature">
+          <div class="feature-icon-wrap feature-icon-wrap--blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              <path d="M2 12h20" />
+            </svg>
+          </div>
+          <h3 class="feature-title">Monitoreo Satelital</h3>
+          <p class="feature-desc">Imagenes satelitales en tiempo real con resolucion de alta precision para detectar
+            cambios en cuerpos de agua.</p>
+          <div class="feature-tag">Satelite</div>
+        </div>
+        <div class="feature-card glass-card feature-card--cyan" data-animate="feature">
+          <div class="feature-icon-wrap feature-icon-wrap--cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path
+                d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+              <circle cx="12" cy="12" r="4" />
+            </svg>
+          </div>
+          <h3 class="feature-title">Sensores IoT</h3>
+          <p class="feature-desc">Red de mas de 150 sensores conectados que miden nivel de agua, humedad del suelo y
+            flujo de rios.</p>
+          <div class="feature-tag">Hardware</div>
+        </div>
+        <div class="feature-card glass-card feature-card--purple" data-animate="feature">
+          <div class="feature-icon-wrap feature-icon-wrap--purple">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" />
+            </svg>
+          </div>
+          <h3 class="feature-title">Machine Learning</h3>
+          <p class="feature-desc">Modelos predictivos entrenados con datos historicos que anticipan inundaciones con
+            hasta 6 horas de ventaja.</p>
+          <div class="feature-tag">IA</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works — Horizontal Pin Scroll -->
+    <section class="timeline-section" id="como-funciona">
+      <div class="timeline-pin-wrap">
+        <div class="timeline-left">
+          <span class="section-tag">Proceso</span>
+          <h2 class="section-title">¿Cómo<br><span class="text-gradient">funciona</span>?</h2>
+          <p class="section-desc">Un sistema inteligente de 4 pasos que protege a la ciudad las 24 horas.</p>
+          <div class="timeline-progress">
+            <div class="timeline-progress-bar"></div>
+          </div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-track">
+            <div class="timeline-card glass-card">
+              <span class="timeline-step">01</span>
+              <div class="timeline-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path
+                    d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+              </div>
+              <h4 class="timeline-title">Recolección de Datos</h4>
+              <p class="timeline-desc">Sensores IoT, estaciones meteorológicas y satélites envían datos continuamente a
+                nuestra plataforma central.</p>
+            </div>
+            <div class="timeline-card glass-card">
+              <span class="timeline-step">02</span>
+              <div class="timeline-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" />
+                </svg>
+              </div>
+              <h4 class="timeline-title">Análisis Inteligente</h4>
+              <p class="timeline-desc">Algoritmos de machine learning procesan millones de datos cada minuto y detectan
+                patrones de riesgo.</p>
+            </div>
+            <div class="timeline-card glass-card">
+              <span class="timeline-step">03</span>
+              <div class="timeline-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <h4 class="timeline-title">Alerta Temprana</h4>
+              <p class="timeline-desc">Se generan alertas automáticas por SMS, app móvil y sirenas públicas cuando se
+                detecta amenaza de inundación.</p>
+            </div>
+            <div class="timeline-card glass-card">
+              <span class="timeline-step">04</span>
+              <div class="timeline-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <h4 class="timeline-title">Respuesta Coordinada</h4>
+              <p class="timeline-desc">Bomberos, defensa civil y autoridades locales reciben información en tiempo real
+                para una respuesta rápida y eficaz.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contacto" data-animate="slide-up">
+      <div class="cta-glow"></div>
+      <div class="cta-content">
+        <h2 class="cta-title">¿Vives en zona de riesgo?</h2>
+        <p class="cta-desc">Regístrate para recibir alertas de inundación en tiempo real directamente en tu teléfono.
+        </p>
+        <div class="cta-actions">
+          <button type="button" class="btn btn-glow btn-lg">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            Registrarme Ahora
+          </button>
+          <button type="button" class="btn btn-ghost">Más Información</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo logo--footer">
+          <div class="logo-icon-wrap logo-icon-wrap--sm">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
+          </div>
+          <span class="logo-text">Flood<span class="logo-bold">Alert</span></span>
+        </div>
+        <p class="footer-tagline">Protegiendo a Bogotá con tecnología de punta.</p>
+      </div>
+      <div class="footer-links-group">
+        <h5 class="footer-heading">Plataforma</h5>
+        <a href="#">Estado Actual</a>
+        <a href="#">Mapas</a>
+        <a href="#">Alertas</a>
+      </div>
+      <div class="footer-links-group">
+        <h5 class="footer-heading">Legal</h5>
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#">Datos Abiertos</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-location">
+        <svg class="footer-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        Bogotá D.C., Colombia
+      </p>
+      <p class="footer-copy">© 2024 Alcaldía de Bogotá — Sistema de Alerta Temprana</p>
+    </div>
+  </footer>
+</div>
