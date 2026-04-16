@@ -1,8 +1,13 @@
-import { Component, AfterViewInit, OnDestroy, Inject, PLATFORM_ID, HostListener } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy, OnInit, Inject, PLATFORM_ID, HostListener, inject } from '@angular/core';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { AlertsApiService } from '../../services/alerts-api.service';
+import { Alert } from '../../models/alert.model';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+const SEVERITY_ORDER: Alert['severity'][] = ['critical', 'high', 'medium', 'low'];
 
 @Component({
   selector: 'app-home',
@@ -11,13 +16,57 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent implements AfterViewInit, OnDestroy {
+export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
+  readonly auth = inject(AuthService);
+  private readonly alertsApi = inject(AlertsApiService);
   private isBrowser: boolean;
+
+  activeAlerts: Alert[] = [];
+  loadingAlerts = true;
+  alertsError = '';
+  lastAlertsLoad: string | null = null;
   menuOpen = false;
   isScrolled = false;
 
   constructor(@Inject(PLATFORM_ID) platformId: Object) {
     this.isBrowser = isPlatformBrowser(platformId);
+  }
+
+  ngOnInit(): void {
+    if (!this.isBrowser) return;
+    this.loadActiveAlerts();
+  }
+
+  loadActiveAlerts(): void {
+    this.loadingAlerts = true;
+    this.alertsError = '';
+    this.alertsApi.listActive().subscribe({
+      next: (res) => {
+        const sorted = [...res.data].sort(
+          (a, b) => SEVERITY_ORDER.indexOf(a.severity) - SEVERITY_ORDER.indexOf(b.severity),
+        );
+        this.activeAlerts = sorted;
+        this.loadingAlerts = false;
+        this.lastAlertsLoad = new Date().toLocaleString('es-CO', {
+          dateStyle: 'short',
+          timeStyle: 'short',
+        });
+      },
+      error: () => {
+        this.loadingAlerts = false;
+        this.alertsError = 'No se pudo cargar el estado de las alertas.';
+      },
+    });
+  }
+
+  severityLabel(s: Alert['severity']): string {
+    const map: Record<Alert['severity'], string> = {
+      low: 'Baja',
+      medium: 'Media',
+      high: 'Alta',
+      critical: 'Crítica',
+    };
+    return map[s];
   }
 
   @HostListener('window:scroll')
@@ -43,7 +92,14 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       this.initHeroAnimations();
       this.initScrollAnimations();
       this.initCounterAnimations();
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
     });
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    }
   }
 
   ngOnDestroy(): void {
@@ -201,23 +257,20 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
         );
       }
 
-      cards.forEach((card, i) => {
-        gsap.fromTo(
-          card,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: timelineSection,
-              start: `top+=${i * (cardWidth + gap) * 0.4} top`,
-              toggleActions: 'play none none none',
-            },
-          },
-        );
-      });
+      // Fade cards in as part of the scrubbed timeline so they stay in sync with the pin
+      // (separate ScrollTriggers on a pinned section often miss the first pass).
+      tl.fromTo(
+        cards,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.12,
+          stagger: 0.04,
+          ease: 'power2.out',
+        },
+        0,
+      );
     }
   }
 }

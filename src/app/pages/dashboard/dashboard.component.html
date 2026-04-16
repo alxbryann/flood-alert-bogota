@@ -1,0 +1,114 @@
+<div class="dash">
+  <header class="dash-header glass-card">
+    <div class="dash-brand">
+      <a routerLink="/" class="dash-logo">Flood<span>Alert</span></a>
+      <span class="dash-sub">Panel de alertas</span>
+    </div>
+    <div class="dash-user">
+      <span class="dash-name">{{ displayName() }}</span>
+      <button type="button" class="btn-ghost" (click)="logout()">Salir</button>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <section class="dash-section glass-card">
+      <h2>Nueva alerta</h2>
+      <p class="dash-hint">Los datos se validan en el servidor (Supabase).</p>
+
+      @if (formError) {
+        <div class="form-error" role="alert">{{ formError }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-grid">
+          <label class="field">
+            <span>Título</span>
+            <input type="text" formControlName="title" />
+            @if (form.controls.title.touched && form.controls.title.invalid) {
+              <span class="field-error">Entre 3 y 200 caracteres.</span>
+            }
+          </label>
+          <label class="field">
+            <span>Severidad</span>
+            <select formControlName="severity">
+              <option value="low">Baja</option>
+              <option value="medium">Media</option>
+              <option value="high">Alta</option>
+              <option value="critical">Crítica</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Ubicación</span>
+          <input type="text" formControlName="location" placeholder="Barrio, localidad o punto de referencia" />
+          @if (form.controls.location.touched && form.controls.location.invalid) {
+            <span class="field-error">Entre 2 y 200 caracteres.</span>
+          }
+        </label>
+        <label class="field">
+          <span>Descripción</span>
+          <textarea formControlName="description" placeholder="Describe la situación con el detalle posible."></textarea>
+          @if (form.controls.description.touched && form.controls.description.invalid) {
+            <span class="field-error">Entre 10 y 2000 caracteres.</span>
+          }
+        </label>
+        <div class="form-grid form-grid--coords">
+          <label class="field">
+            <span>Latitud (opcional)</span>
+            <input type="number" step="any" formControlName="latitude" />
+          </label>
+          <label class="field">
+            <span>Longitud (opcional)</span>
+            <input type="number" step="any" formControlName="longitude" />
+          </label>
+        </div>
+        <button type="submit" class="btn-submit" [disabled]="submitting">
+          {{ submitting ? 'Publicando…' : 'Publicar alerta' }}
+        </button>
+      </form>
+    </section>
+
+    <section class="dash-section glass-card">
+      <div class="dash-section-head">
+        <h2>Tus alertas</h2>
+        <button type="button" class="btn-ghost btn-sm" (click)="loadAlerts()" [disabled]="loadingList">
+          Actualizar
+        </button>
+      </div>
+
+      @if (loadingList) {
+        <p class="dash-muted">Cargando…</p>
+      } @else if (listError) {
+        <p class="form-error">{{ listError }}</p>
+      } @else if (alerts.length === 0) {
+        <p class="dash-muted">Aún no has publicado alertas.</p>
+      } @else {
+        <ul class="alert-list">
+          @for (a of alerts; track a.id) {
+            <li class="alert-item" [class.alert-item--inactive]="!a.active">
+              <div class="alert-top">
+                <span class="sev" [attr.data-sev]="a.severity">{{ severityLabel(a.severity) }}</span>
+                @if (!a.active) {
+                  <span class="badge-inactive">Inactiva</span>
+                } @else {
+                  <button
+                    type="button"
+                    class="btn-delete"
+                    [disabled]="deletingId === a.id"
+                    (click)="deleteAlert(a)"
+                  >
+                    {{ deletingId === a.id ? 'Eliminando…' : 'Eliminar' }}
+                  </button>
+                }
+              </div>
+              <h3>{{ a.title }}</h3>
+              <p class="alert-loc">{{ a.location }}</p>
+              <p class="alert-desc">{{ a.description }}</p>
+              <time class="alert-time">{{ a.created_at | date : 'medium' }}</time>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </main>
+</div>

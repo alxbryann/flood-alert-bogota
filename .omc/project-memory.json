@@ -1,0 +1,340 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1775765650040,
+  "projectRoot": "/Users/BRIANO/Desktop/Bryan/IOT/flood-alert-bogota",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "@angular/core",
+        "version": "18.2.0",
+        "category": "frontend"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": "npm test",
+    "lintCommand": null,
+    "devCommand": "npm run start",
+    "scripts": {
+      "ng": "ng",
+      "start": "ng serve",
+      "build": "ng build",
+      "watch": "ng build --watch --configuration development",
+      "test": "ng test"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": "ES modules",
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "public",
+      "src"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "dist": {
+      "path": "dist",
+      "purpose": "Distribution/build output",
+      "fileCount": 0,
+      "lastAccessed": 1775765650005,
+      "keyFiles": []
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 1,
+      "lastAccessed": 1775765650006,
+      "keyFiles": [
+        "favicon.ico"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 3,
+      "lastAccessed": 1775765650011,
+      "keyFiles": [
+        "index.html",
+        "main.ts",
+        "styles.scss"
+      ]
+    },
+    "src/app": {
+      "path": "src/app",
+      "purpose": "Application code",
+      "fileCount": 3,
+      "lastAccessed": 1775765650013,
+      "keyFiles": [
+        "app.component.ts",
+        "app.config.ts",
+        "app.routes.ts"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "backend/src/index.ts",
+      "accessCount": 5,
+      "lastAccessed": 1775774864617,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/config/supabase.ts",
+      "accessCount": 5,
+      "lastAccessed": 1775774877197,
+      "type": "file"
+    },
+    {
+      "path": "backend/.env",
+      "accessCount": 5,
+      "lastAccessed": 1775774880149,
+      "type": "file"
+    },
+    {
+      "path": "src/app/pages/dashboard/dashboard.component.ts",
+      "accessCount": 5,
+      "lastAccessed": 1775775422072,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/middleware/auth.middleware.ts",
+      "accessCount": 4,
+      "lastAccessed": 1775774874004,
+      "type": "file"
+    },
+    {
+      "path": "backend/.env.example",
+      "accessCount": 3,
+      "lastAccessed": 1775774386720,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/types/index.ts",
+      "accessCount": 3,
+      "lastAccessed": 1775774439277,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/routes/auth.routes.ts",
+      "accessCount": 3,
+      "lastAccessed": 1775774732807,
+      "type": "file"
+    },
+    {
+      "path": "src/app/app.routes.ts",
+      "accessCount": 3,
+      "lastAccessed": 1775774757309,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/routes/alerts.routes.ts",
+      "accessCount": 3,
+      "lastAccessed": 1775774860685,
+      "type": "file"
+    },
+    {
+      "path": "src/app/services/auth.service.ts",
+      "accessCount": 3,
+      "lastAccessed": 1775774867593,
+      "type": "file"
+    },
+    {
+      "path": "src/environments/environment.ts",
+      "accessCount": 3,
+      "lastAccessed": 1775774887634,
+      "type": "file"
+    },
+    {
+      "path": "angular.json",
+      "accessCount": 3,
+      "lastAccessed": 1775774891071,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/middleware/validate.middleware.ts",
+      "accessCount": 3,
+      "lastAccessed": 1775774975547,
+      "type": "file"
+    },
+    {
+      "path": "src/app/app.config.ts",
+      "accessCount": 2,
+      "lastAccessed": 1775774871028,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/database/schema.sql",
+      "accessCount": 2,
+      "lastAccessed": 1775774900558,
+      "type": "file"
+    },
+    {
+      "path": "src/app/pages/auth-shared.scss",
+      "accessCount": 2,
+      "lastAccessed": 1775775399210,
+      "type": "file"
+    },
+    {
+      "path": "package.json",
+      "accessCount": 1,
+      "lastAccessed": 1775765690905,
+      "type": "file"
+    },
+    {
+      "path": "README.md",
+      "accessCount": 1,
+      "lastAccessed": 1775765691116,
+      "type": "file"
+    },
+    {
+      "path": "src/app/app.component.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775765693874,
+      "type": "file"
+    },
+    {
+      "path": "src/app/pages/home/home.component.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775765694102,
+      "type": "file"
+    },
+    {
+      "path": "src/app/pages/home/home.component.html",
+      "accessCount": 1,
+      "lastAccessed": 1775765694536,
+      "type": "file"
+    },
+    {
+      "path": "src/main.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775765694599,
+      "type": "file"
+    },
+    {
+      "path": "src/styles.scss",
+      "accessCount": 1,
+      "lastAccessed": 1775765706347,
+      "type": "file"
+    },
+    {
+      "path": "src/app/pages/home/home.component.scss",
+      "accessCount": 1,
+      "lastAccessed": 1775765706740,
+      "type": "file"
+    },
+    {
+      "path": "src/index.html",
+      "accessCount": 1,
+      "lastAccessed": 1775765706817,
+      "type": "file"
+    },
+    {
+      "path": "backend/package.json",
+      "accessCount": 1,
+      "lastAccessed": 1775772537826,
+      "type": "file"
+    },
+    {
+      "path": "backend/tsconfig.json",
+      "accessCount": 1,
+      "lastAccessed": 1775772539425,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/routes/alerts.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775772560148,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/routes/auth.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775772560521,
+      "type": "file"
+    },
+    {
+      "path": "backend/src/load-env.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775773803012,
+      "type": "file"
+    },
+    {
+      "path": "src/app/guards/auth.guard.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775774697832,
+      "type": "file"
+    },
+    {
+      "path": "src/app/models/alert.model.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775774725560,
+      "type": "file"
+    },
+    {
+      "path": "src/app/pages/auth-callback/auth-callback.component.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775774751074,
+      "type": "file"
+    },
+    {
+      "path": "src/app/services/alerts-api.service.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775774867145,
+      "type": "file"
+    },
+    {
+      "path": "src/app/interceptors/auth.interceptor.ts",
+      "accessCount": 1,
+      "lastAccessed": 1775774873451,
+      "type": "file"
+    },
+    {
+      "path": "src/app/pages/dashboard/dashboard.component.html",
+      "accessCount": 1,
+      "lastAccessed": 1775774880205,
+      "type": "file"
+    },
+    {
+      "path": "proxy.conf.json",
+      "accessCount": 1,
+      "lastAccessed": 1775774885014,
+      "type": "file"
+    },
+    {
+      "path": "src/app/pages/dashboard/dashboard.component.scss",
+      "accessCount": 1,
+      "lastAccessed": 1775775027951,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

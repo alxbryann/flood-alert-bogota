@@ -1,0 +1,22 @@
+{
+  "agents": [
+    {
+      "agent_id": "a8bacaab04977aa8c",
+      "agent_type": "worker-setup",
+      "started_at": "2026-04-09T22:15:12.109Z",
+      "parent_mode": "none",
+      "status": "running"
+    },
+    {
+      "agent_id": "aa558bf52b56994e4",
+      "agent_type": "worker-routes",
+      "started_at": "2026-04-09T22:15:12.451Z",
+      "parent_mode": "none",
+      "status": "running"
+    }
+  ],
+  "total_spawned": 2,
+  "total_completed": 0,
+  "total_failed": 0,
+  "last_updated": "2026-04-09T22:15:12.553Z"
+}
